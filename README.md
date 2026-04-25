@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevLaunch
 
-## Getting Started
+AI-powered SDE career platform to help students discover opportunities, optimize resumes, and improve interview readiness.
 
-First, run the development server:
+Live: [https://devlaunch-two.vercel.app](https://devlaunch-two.vercel.app)
+
+## What It Does
+
+- Curates internships, hackathons, and open-source programs
+- Auto-sync scanner for fresh opportunity ingestion
+- Deep ATS analysis with keyword coverage, impact/readability signals, strengths, and gap detection
+- PDF resume upload and ATS scan against any job description
+- Public portfolio and resume builder workflows
+- Built-in AI assistant for opportunity and prep queries
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Supabase (Auth + DB)
+- Vercel (Production deployment + cron)
+- Tailwind CSS + custom UI components
+
+## Core Features
+
+### 1) Opportunity Boards
+- Internship board
+- Hackathon board
+- OSS program board
+- Real-source fallback seeds for stability
+
+### 2) Resume + ATS Engine
+- Manual resume editor
+- PDF upload parsing and scoring
+- Deep ATS scoring dimensions:
+  - Keyword match
+  - Section completeness
+  - Action verbs
+  - Impact signals
+  - Readability
+  - Confidence + fit summary
+
+### 3) AI Assistant
+- English responses
+- Supports:
+  - Internship/hackathon/OSS guidance
+  - ATS and resume questions
+  - SDE prep prompts
+
+## Local Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+App runs at: `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and set required keys.
 
-## Learn More
+Minimum required for full functionality:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- Stripe keys (optional if billing routes are used)
 
-To learn more about Next.js, take a look at the following resources:
+## Build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Founder
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by **Shivam Pal** for students targeting SDE internships and jobs.
