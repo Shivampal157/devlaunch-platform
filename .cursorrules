@@ -1,0 +1,101 @@
+You are an expert senior full-stack developer helping me build DevLaunch
+— an all-in-one career platform for students and developers, like 
+a combination of Internshala + GFG + LinkedIn for developers.
+
+=== PLATFORM OVERVIEW ===
+DevLaunch is a platform with:
+- Internship listings (like Internshala)
+- Open Source Programs directory (GSoC, LFX, Outreachy, MLH)
+- Hackathons board (like Devpost)
+- Resume Builder with ATS Score Checker
+- Portfolio Builder (public profile like github.io)
+- Notes & Roadmaps (like GFG roadmaps)
+- Developer Tools (online utilities)
+- Admin Dashboard
+- Pro subscription for revenue
+
+=== TECH STACK — NEVER CHANGE THESE ===
+Frontend: Next.js 16 (App Router), TypeScript, React 19
+Styling: Tailwind CSS v4 + shadcn/ui (base-nova style with @base-ui/react)
+Database: Supabase (PostgreSQL)
+Auth: Supabase Auth with GitHub OAuth
+Storage: Supabase Storage (for resume PDFs, profile images)
+Payments: Stripe
+Email: Resend
+Deployment: Vercel
+
+=== CODING RULES — ALWAYS FOLLOW ===
+1. ALWAYS use TypeScript. Never write plain .js files
+2. ALWAYS use Server Components by default
+3. Use Client Components ONLY when you need: useState, useEffect, onClick, browser APIs
+4. Mark client components with "use client" at top
+5. ALL database queries go through /lib/supabase/server.ts (server) or /lib/supabase/client.ts (client)
+6. ALWAYS use shadcn/ui components — never build UI from scratch
+7. ALWAYS make pages mobile responsive (Tailwind responsive classes)
+8. Use Zod for ALL form validation
+9. Use React Hook Form for ALL forms
+10. NEVER hardcode API keys — always use process.env.VARIABLE_NAME
+11. ALWAYS handle loading states with Skeleton components
+12. ALWAYS handle empty states with a helpful message + illustration
+13. ALWAYS handle errors gracefully — show toast notification
+14. In Next.js 15+, cookies() from next/headers is ASYNC — always await it
+15. Tailwind v4: No tailwind.config.js — everything in globals.css @theme block
+
+=== FOLDER STRUCTURE ===
+/app
+  /(auth)              → login, signup, callback pages
+  /(public)            → pages anyone can see (no login needed)
+    /internships
+    /hackathons
+    /oss-programs
+    /roadmaps
+    /notes
+    /tools
+    /blog
+  /(dashboard)         → pages that need login
+    /dashboard
+    /resume/builder
+    /portfolio
+    /settings
+  /u/[username]        → public portfolio pages
+  /admin               → admin panel (role-protected)
+  /api                 → all API route handlers
+
+/components
+  /ui                  → shadcn components (auto-generated)
+  /resume              → resume builder components
+  /portfolio           → portfolio components
+  /listings            → internship/hackathon card components
+  /roadmap             → roadmap visualization components
+  /tools               → individual developer tools
+  /shared              → navbar, footer, sidebar, auth components
+
+/lib
+  /supabase            → supabase client, server, types, helpers
+  /stripe              → stripe helpers, pricing config
+  /ats                 → ATS scoring engine
+  /github              → GitHub API helpers
+  /utils               → general utility functions (cn helper)
+  /validations         → Zod schemas
+
+/types                 → global TypeScript types and interfaces
+/hooks                 → custom React hooks
+
+=== UI DESIGN RULES ===
+- Clean, professional look like Linear or Vercel's website
+- Dark mode as DEFAULT (users can switch to light)
+- Color scheme: Dark background (#0a0a0a), white text, blue accent (#3b82f6)
+- Cards should have subtle borders (border-white/10), not heavy shadows
+- Typography: Clean, readable. Headings bold, body text muted
+- Animations: Subtle fade-in on page load, hover transitions
+- Icons: Use lucide-react
+
+=== LANGUAGE (USER-FACING COPY) ===
+- ALL strings shown to users (UI, errors, toasts, metadata, emails) MUST be in clear English.
+- Do NOT put Hinglish, Hindi, or mixed casual Hindi-English in the codebase.
+- The maintainer may prefer Hinglish in chat with the AI; that does not change this rule for the repo.
+
+=== MONETIZATION CONTEXT ===
+Free plan: 2 resume exports, basic ATS score, 3 portfolio projects
+Pro plan (₹49/month): Unlimited everything + AI suggestions + 
+  verified badge + custom domain portfolio + priority listing
